@@ -1,0 +1,9 @@
+{
+  "appleAccount": "example@icloud.com",
+  "passwordSecret": "",
+  "serverUrl": "https://caldav.icloud.com/",
+  "defaultView": "month",
+  "weekStartsOn": 0,
+  "refreshMinutes": 15,
+  "hiddenCalendarIds": []
+}

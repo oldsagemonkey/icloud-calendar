@@ -1,0 +1,75 @@
+.icloud-calendar {
+  padding: 16px;
+  container-type: inline-size;
+}
+
+.icloud-calendar-toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.icloud-calendar-toolbar h2 { margin: 0; text-align: center; font-size: var(--font-ui-large); }
+.icloud-calendar-nav, .icloud-calendar-actions { display: flex; align-items: center; gap: 4px; }
+.icloud-calendar-actions { justify-content: flex-end; }
+.icloud-calendar-toolbar button { box-shadow: none; }
+.icloud-calendar-actions button.is-active { color: var(--text-on-accent); background: var(--interactive-accent); }
+.icloud-calendar .clickable-icon.is-loading svg { animation: icloud-calendar-spin 1s linear infinite; }
+
+.icloud-calendar-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.icloud-calendar-filters button { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; color: var(--text-muted); box-shadow: none; font-size: var(--font-ui-smaller); }
+.icloud-calendar-filters button.is-hidden { opacity: .42; text-decoration: line-through; }
+.icloud-calendar-dot { display: inline-block; width: 9px; height: 9px; flex: 0 0 auto; border-radius: 50%; }
+
+.icloud-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--background-modifier-border); border-left: 1px solid var(--background-modifier-border); }
+.icloud-calendar-weekday { padding: 7px; color: var(--text-muted); border-right: 1px solid var(--background-modifier-border); border-bottom: 1px solid var(--background-modifier-border); background: var(--background-secondary); font-size: var(--font-ui-smaller); font-weight: var(--font-semibold); text-align: center; }
+.icloud-calendar-day { min-height: 112px; min-width: 0; padding: 5px; border-right: 1px solid var(--background-modifier-border); border-bottom: 1px solid var(--background-modifier-border); background: var(--background-primary); }
+.icloud-calendar-day.is-outside { background: var(--background-secondary-alt); }
+.icloud-calendar-day.is-outside > * { opacity: .55; }
+.icloud-calendar-day-number { width: 25px; height: 25px; margin: 0 0 3px auto; color: var(--text-muted); border-radius: 50%; font-size: var(--font-ui-small); line-height: 25px; text-align: center; }
+.icloud-calendar-day.is-today .icloud-calendar-day-number { color: var(--text-on-accent); background: var(--interactive-accent); font-weight: var(--font-semibold); }
+
+.icloud-calendar-event { display: flex; align-items: baseline; gap: 4px; width: 100%; min-width: 0; margin: 2px 0; padding: 3px 5px; overflow: hidden; color: var(--text-normal); background: color-mix(in srgb, var(--event-color) 18%, var(--background-primary)); border: 0; border-left: 3px solid var(--event-color); border-radius: var(--radius-s); box-shadow: none; font-size: var(--font-ui-smaller); text-align: left; cursor: pointer; }
+.icloud-calendar-event:hover { background: color-mix(in srgb, var(--event-color) 28%, var(--background-primary)); }
+.icloud-calendar-event-time { flex: 0 0 auto; color: var(--text-muted); font-size: .86em; }
+.icloud-calendar-event-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.icloud-calendar-more { padding: 2px 5px; color: var(--text-faint); font-size: var(--font-ui-smaller); }
+
+.icloud-calendar-agenda { max-width: 900px; margin: 0 auto; border-top: 1px solid var(--background-modifier-border); }
+.icloud-calendar-agenda-day { display: grid; grid-template-columns: 62px minmax(0, 1fr); border-bottom: 1px solid var(--background-modifier-border); }
+.icloud-calendar-agenda-date { display: flex; flex-direction: column; align-items: center; padding: 13px 8px; color: var(--text-muted); }
+.icloud-calendar-agenda-day.is-today .icloud-calendar-agenda-number { display: grid; width: 30px; height: 30px; color: var(--text-on-accent); background: var(--interactive-accent); border-radius: 50%; place-items: center; }
+.icloud-calendar-agenda-weekday { font-size: var(--font-ui-smaller); text-transform: uppercase; }
+.icloud-calendar-agenda-number { font-size: 1.35em; font-weight: var(--font-semibold); }
+.icloud-calendar-agenda-events { padding: 7px 0; }
+.icloud-calendar-agenda-event { display: grid; grid-template-columns: 86px minmax(0, 1fr); width: 100%; padding: 8px 10px; color: var(--text-normal); background: transparent; border: 0; border-left: 3px solid var(--event-color); border-radius: 0; box-shadow: none; text-align: left; cursor: pointer; }
+.icloud-calendar-agenda-event:hover { background: var(--background-modifier-hover); }
+.icloud-calendar-agenda-time { color: var(--text-muted); font-size: var(--font-ui-small); }
+.icloud-calendar-agenda-detail { display: flex; flex-direction: column; min-width: 0; }
+.icloud-calendar-agenda-title { font-weight: var(--font-medium); }
+.icloud-calendar-agenda-location { overflow: hidden; color: var(--text-muted); font-size: var(--font-ui-small); text-overflow: ellipsis; white-space: nowrap; }
+
+.icloud-calendar-empty, .icloud-calendar-error { max-width: 540px; margin: 12vh auto 0; padding: 28px; text-align: center; }
+.icloud-calendar-error { color: var(--text-error); border: 1px solid var(--background-modifier-error); border-radius: var(--radius-m); background: color-mix(in srgb, var(--background-modifier-error) 10%, transparent); }
+.icloud-calendar-status { padding: 8px 0; color: var(--text-faint); font-size: var(--font-ui-smaller); text-align: right; }
+.icloud-calendar-event-meta { display: flex; flex-direction: column; gap: 7px; color: var(--text-muted); }
+.icloud-calendar-event-line { display: flex; align-items: center; gap: 7px; }
+.icloud-calendar-description { white-space: pre-wrap; }
+
+@container (max-width: 720px) {
+  .icloud-calendar { padding: 8px; }
+  .icloud-calendar-toolbar { grid-template-columns: 1fr auto; }
+  .icloud-calendar-toolbar h2 { grid-column: 1 / -1; grid-row: 1; }
+  .icloud-calendar-nav { grid-column: 1; grid-row: 2; }
+  .icloud-calendar-actions { grid-column: 2; grid-row: 2; }
+  .icloud-calendar-day { min-height: 76px; padding: 3px; }
+  .icloud-calendar-event { min-height: 8px; padding: 3px 2px; border-left-width: 4px; }
+  .icloud-calendar-event-time { display: none; }
+  .icloud-calendar-event-title { font-size: 0; }
+  .icloud-calendar-event-title::after { content: " "; }
+  .icloud-calendar-more { font-size: .7em; }
+}
+
+@keyframes icloud-calendar-spin { to { transform: rotate(360deg); } }
