@@ -1,7 +1,7 @@
 {
   "id": "icloud-calendar",
   "name": "iCloud Calendar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.11.4",
   "description": "Displays your iCloud calendars in a read-only month or agenda view using CalDAV.",
   "author": "Old Sage Monkey",
